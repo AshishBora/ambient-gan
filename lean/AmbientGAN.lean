@@ -9,3 +9,5 @@ import AmbientGAN.GaussianProjection
 import AmbientGAN.ConvolveNoise
 import AmbientGAN.BlockPixels
 import AmbientGAN.SampleComplexity
+import AmbientGAN.PatchModels
+import AmbientGAN.RotateProject

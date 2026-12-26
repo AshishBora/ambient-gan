@@ -49,6 +49,18 @@ open AmbientGAN
 #check @general_matrix_sample_complexity
 #check @blockPixels_sample_complexity
 
+-- 8. Unproved Section 4 Models: Rotational & Patch Identifiability / Non-Uniqueness
+#check @hessian_variance_identity
+#check @pad_rotate_project_theta_non_unique
+#check @two_angle_separates_hessian
+#check @two_angle_gaussian_identifiability
+#check @m_angle_non_gaussian_non_unique
+#check @blockPatch_non_unique
+#check @blockPatch_unique_with_noBlock_prob
+#check @keepPatch_non_unique_parity
+#check @keepPatch_non_unique_two_corner
+#check @extractPatch_non_unique_deterministic
+
 -- Axiom Audit: every headline theorem must depend ONLY on standard Lean axioms
 -- (`propext`, `Classical.choice`, `Quot.sound`, or a subset thereof).
 #print axioms discriminator_optimal
@@ -73,3 +85,13 @@ open AmbientGAN
 #print axioms general_matrix_tv_bound
 #print axioms general_matrix_sample_complexity
 #print axioms blockPixels_sample_complexity
+#print axioms hessian_variance_identity
+#print axioms pad_rotate_project_theta_non_unique
+#print axioms two_angle_separates_hessian
+#print axioms two_angle_gaussian_identifiability
+#print axioms m_angle_non_gaussian_non_unique
+#print axioms blockPatch_non_unique
+#print axioms blockPatch_unique_with_noBlock_prob
+#print axioms keepPatch_non_unique_parity
+#print axioms keepPatch_non_unique_two_corner
+#print axioms extractPatch_non_unique_deterministic

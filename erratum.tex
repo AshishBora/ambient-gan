@@ -1,0 +1,64 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\pagestyle{empty}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\title{\vspace{-3.5em}\large\textbf{Erratum: Theorem 5.4 and Appendix A.10.4 of}\\[0.15em]
+\normalsize\textit{AmbientGAN: Generative Models from Lossy Measurements} (ICLR 2018)}
+\author{\normalsize Ashish Bora \quad Eric Price \quad Alexandros G.\ Dimakis}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\vspace{-3.2em}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\section*{1. Summary of the Gap}
+In Appendix~A.10.4 (pp.~15--16) of \textit{AmbientGAN: Generative Models from Lossy Measurements} (ICLR 2018), the proof of the finite-sample complexity bound in Theorem~5.4 analyzes the Block-Pixels measurement model over a finite pixel alphabet $P$ ($0 \in P$) for $n$-pixel images $x \in P^n$ with independent per-pixel blocking probability $p \in [0, 1)$. Sorting the $t = |P|^n$ images by their number of zero pixels makes the transition matrix $A \in \mathbb{R}^{t \times t}$ lower-triangular with strictly positive diagonal entries $A_{x,x} = (1-p)^{n - z(x)} \ge (1-p)^n > 0$ (where $z(x)$ is the number of zero pixels in $x$). Thus $A$ is invertible, and the distribution uniqueness claim of Theorem~5.4 holds as stated.
+
+However, in bounding the estimation error $\|p_x^g - p_x^r\|_1$, Appendix~A.10.4 invokes
+\[
+  \|A^{-1}\|_2 \le \frac{1}{\lambda}, \qquad \lambda = \min_i |\lambda_i(A)| = (1-p)^n.
+\]
+Because $A$ is \emph{non-normal} (non-symmetric) whenever $p > 0$, its operator $\ell_2$-norm is $\|A^{-1}\|_2 = 1/\sigma_{\min}(A)$ rather than $1/\lambda_{\min}(A)$, and $\sigma_{\min}(A) < \lambda_{\min}(A)$ strictly for $p > 0$. Indeed, even for $n = 1$ binary pixel ($P = \{0,1\}$, $p = 1/2$), the $2 \times 2$ transition matrix $B = \bigl(\begin{smallmatrix} 1/2 & 0 \\ 1/2 & 1 \end{smallmatrix}\bigr)$ has inverse $B^{-1} = \bigl(\begin{smallmatrix} 2 & 0 \\ -1 & 1 \end{smallmatrix}\bigr)$, giving $\|B^{-1} e_1\|_2 = \sqrt{5} \approx 2.236$ and $\|B^{-1}\|_2 = \sqrt{3 + \sqrt{5}} \approx 2.288 > 2 = (1-p)^{-1}$. For $n$ pixels, $\|A^{-1}\|_2 = \|B^{-1}\|_2^n$ exceeds $(1-p)^{-n}$ by a factor growing exponentially in $n$.
+
+\vspace{-0.6em}\section*{2. Repaired Proof via Exact Kronecker Inversion}
+Because Block-Pixels acts independently on each pixel, $A$ factors as the $n$-fold Kronecker power $A = B^{\otimes n}$, where $B \in \mathbb{R}^{P \times P}$ is the single-pixel transition matrix ($B_{0,0}=1$; for $v \neq 0$, $B_{v,v}=1-p$, $B_{0,v}=p$, and all other entries $0$). Its exact inverse $B^{-1}$ has $(B^{-1})_{0,0} = 1$, and for each $v \neq 0$,
+\[
+  (B^{-1})_{v,v} = \frac{1}{1-p}, \qquad (B^{-1})_{0,v} = -\frac{p}{1-p},
+\]
+with all other entries $0$. Consequently, $A^{-1} = (B^{-1})^{\otimes n}$.
+
+\begin{proposition}[Exact $\ell_1$ / Total-Variation Stability]
+For every $p \in [0, 1)$, the $\ell_1 \to \ell_1$ operator norm of $A^{-1}$ satisfies
+\[
+  \|A^{-1}\|_1 \;=\; \max_{y \in P^n} \sum_{x \in P^n} |(A^{-1})_{x,y}| \;=\; \|B^{-1}\|_1^n \;=\; \left(\frac{1+p}{1-p}\right)^{\!n}.
+\]
+Hence, for any two distributions $p_x^g, p_x^r$ on $P^n$ with measurement distributions $p_y^g = A p_x^g$ and $p_y^r = A p_x^r$,
+\[
+  d_{\mathrm{TV}}(p_x^g, p_x^r)
+  \;=\; \frac{1}{2}\|A^{-1}(p_y^g - p_y^r)\|_1
+  \;\le\; \left(\frac{1+p}{1-p}\right)^{\!n} d_{\mathrm{TV}}(p_y^g, p_y^r).
+\]
+\end{proposition}
+
+\begin{corollary}[Repaired Finite-Sample Complexity for Theorem 5.4]
+Let $t = |P|^n$, $\varepsilon > 0$, $\delta \in (0, 1]$, and $p \in [0, 1)$. Given $s$ i.i.d.\ Block-Pixels measurements satisfying
+\[
+  s \;\ge\; \frac{|P|^{2n}}{8\varepsilon^2}\left(\frac{1+p}{1-p}\right)^{\!2n}\log\!\left(\frac{2|P|^n}{\delta}\right),
+\]
+with probability at least $1-\delta$ over the dataset, any generator $G$ optimal against the optimal empirical discriminator (so $p_y^g = \hat{p}_y^r$ by Lemma~10.1) satisfies $d_{\mathrm{TV}}(p_x^g, p_x^r) \le \varepsilon$.
+\end{corollary}
+
+\noindent\textbf{Proof sketch.} By Hoeffding's inequality and a union bound over all $t = |P|^n$ bins, $\max_{j \in P^n} |\hat{p}_y^r(j) - p_y^r(j)| \le \frac{2\varepsilon}{t}\bigl(\frac{1-p}{1+p}\bigr)^n$ holds with probability at least $1-\delta$. Summing over $t$ bins gives $d_{\mathrm{TV}}(\hat{p}_y^r, p_y^r) \le \varepsilon\bigl(\frac{1-p}{1+p}\bigr)^n$, and Proposition~1 yields $d_{\mathrm{TV}}(p_x^g, p_x^r) \le \varepsilon$. Compared with the bound stated in Theorem~5.4, the sample complexity acquires an extra factor of $(1+p)^{2n} \le 4^n$; uniqueness for all $p < 1$ and the exponential-in-$n$ scaling remain unchanged. For general discrete invertible transition matrices $A$, the $\ell_2$ argument in Appendix~A.10.4 remains valid upon replacing $\lambda_{\min}(A)$ with $\sigma_{\min}(A)$.
+
+\vspace{-0.6em}\section*{3. Machine-Checked Verification}
+The exact Kronecker inverse $A^{-1} = (B^{-1})^{\otimes n}$, Proposition~1, Corollary~1, and the general $\sigma_{\min}(A)$ sample-complexity bound are formally verified in Lean~4 (zero external dependencies, zero \texttt{sorry}s, standard axioms only) in the repository files \path{lean/AmbientGAN/BlockPixels.lean} and \path{lean/AmbientGAN/SampleComplexity.lean}.
+\end{document}

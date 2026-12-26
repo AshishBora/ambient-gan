@@ -114,7 +114,7 @@ To verify locally:
 cd lean && lake build && lake env lean Statements.lean
 ```
 
-- **Companion Paper:** **[ambientgan_identifiability.pdf](ambientgan_identifiability.pdf)** — *Complete Identifiability Classification, a Radon Phase Transition, and a Lean 4 Formalization of AmbientGAN* (AI-Generated Preprint, Google Gemini & Lean 4; sponsored by Ashish Bora).
+- **Companion Paper:** **[ambientgan_identifiability.pdf](ambientgan_identifiability.pdf)** — *Identifiability, a Continuous Radon Phase Transition, and Block-Pixels Stability in AmbientGAN* (AI-Generated Preprint, Google Gemini & Lean 4; sponsored by Ashish Bora).
 - **Lean 4 Documentation & Audit:** See [`lean/README.md`](lean/README.md) for the full paper-to-Lean theorem mapping and [`lean/Statements.lean`](lean/Statements.lean) for the `#check` and `#print axioms` audit.
 
 

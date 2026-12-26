@@ -1,0 +1,6 @@
+name = "AmbientGAN"
+version = "0.1.0"
+defaultTargets = ["AmbientGAN"]
+
+[[lean_lib]]
+name = "AmbientGAN"

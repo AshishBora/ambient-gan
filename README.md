@@ -104,17 +104,18 @@ This will create pickle files in `./results/` with the relevant data in a Pandas
 Now use the ipython notebooks `./plotting_mnist.ipynb` and `./plotting_cifar.ipynb` to get the relevant plots. The generated plots are also saved to `./results/plots/` (make sure this directory exists)
 
 
-Lean 4 Formalization
+Lean 4 Formalization & Identifiability Companion Paper
 ---
 
-A zero-dependency Lean 4 (`v4.23.0`) formalization of the paper's theoretical results is available in [`lean/`](lean/README.md). It spans 7 modules and 22 audited headline theorems covering Goodfellow et al. (2014) Theorem 1, Lemma 5.1, Theorems 5.2–5.4 (and Remark 5.3), and Lemma 10.1, with 0 `sorry`s, 0 custom axioms, and standard Lean axioms only (`[propext, Classical.choice, Quot.sound]` or subset).
+A zero-dependency Lean 4 (`v4.23.0`) formalization of the paper's theoretical results—together with a complete 8/8 identifiability classification of all Section 4 measurement models—is available in [`lean/`](lean/README.md). It spans 9 modules (5,127 LOC) and 32 audited headline theorems covering Goodfellow et al. (2014) Theorem 1, Lemma 5.1, Theorems 5.2–5.4 (and Remark 5.3), Lemma 10.1, the $`m = 1`$ vs. $`m = 2`$ vs. general-$`m`$ Radon phase transition for Pad-Rotate-Project-$`\theta`$, and counterexamples/restoration for Block-Patch, Keep-Patch, and Extract-Patch, with 0 `sorry`s, 0 custom axioms, and standard Lean axioms only (`[propext, Classical.choice, Quot.sound]` or subset).
 
 To verify locally:
 ```bash
 cd lean && lake build && lake env lean Statements.lean
 ```
 
-See [`lean/README.md`](lean/README.md) for the full paper-to-Lean theorem mapping and [`lean/Statements.lean`](lean/Statements.lean) for the `#check` and `#print axioms` audit.
+- **Companion Paper:** **[ambientgan_identifiability.pdf](ambientgan_identifiability.pdf)** — *Complete Identifiability Classification, a Radon Phase Transition, and a Lean 4 Formalization of AmbientGAN* (AI-Generated Preprint, Google Gemini & Lean 4; sponsored by Ashish Bora).
+- **Lean 4 Documentation & Audit:** See [`lean/README.md`](lean/README.md) for the full paper-to-Lean theorem mapping and [`lean/Statements.lean`](lean/Statements.lean) for the `#check` and `#print axioms` audit.
 
 
 Erratum — Theorem 5.4 / Appendix A.10.4 (Block-Pixels Sample Complexity)

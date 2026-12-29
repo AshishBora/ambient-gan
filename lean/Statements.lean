@@ -61,6 +61,20 @@ open AmbientGAN
 #check @keepPatch_non_unique_two_corner
 #check @extractPatch_non_unique_deterministic
 
+-- 9. Cross-Area Bridges: Simplicial Walsh–Fourier Stability, Coding Obstructions, Exterior-Algebra Radon Thresholds
+#check @walsh_inversion
+#check @walsh_parseval
+#check @simplicial_walsh_identifiability
+#check @simplicial_fvector_tv_stability
+#check @walshHat_cosetDist
+#check @coding_dual_distance_obstruction
+#check @hamming74_dual_distance
+#check @hamming74_obstruction
+#check @lagrange_exterior_identity
+#check @exterior_hessian_non_unique_all_dim
+#check @moment_covering_threshold_positive
+#check @moment_covering_threshold_negative
+
 -- Axiom Audit: every headline theorem must depend ONLY on standard Lean axioms
 -- (`propext`, `Classical.choice`, `Quot.sound`, or a subset thereof).
 #print axioms discriminator_optimal
@@ -95,3 +109,15 @@ open AmbientGAN
 #print axioms keepPatch_non_unique_parity
 #print axioms keepPatch_non_unique_two_corner
 #print axioms extractPatch_non_unique_deterministic
+#print axioms walsh_inversion
+#print axioms walsh_parseval
+#print axioms simplicial_walsh_identifiability
+#print axioms simplicial_fvector_tv_stability
+#print axioms walshHat_cosetDist
+#print axioms coding_dual_distance_obstruction
+#print axioms hamming74_dual_distance
+#print axioms hamming74_obstruction
+#print axioms lagrange_exterior_identity
+#print axioms exterior_hessian_non_unique_all_dim
+#print axioms moment_covering_threshold_positive
+#print axioms moment_covering_threshold_negative
